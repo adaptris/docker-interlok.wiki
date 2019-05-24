@@ -2,14 +2,14 @@
 
 The suffix indicates the platform that it was built on; you probably need to cross reference the date on which the tag was built against the version that was available at the time for the base image...
 
-Suffix | Base image | Notes |
+Suffix | Base image | Changes |
 -------|------------| ------|
 n/a| openjdk:8-jdk||
--alpine| openjdk:8-alpine | layers on wget + bash + unzip |
+-alpine| openjdk:8-alpine | `apk add --no-cache --update ca-certificates openssl bash wget unzip nss` |
 -hpcc | centos7 | This layers on 6.4.6 hpccsystems-clienttools-community and uses https://github.com/Yelp/dumb-init/releases/download/v1.2.1/dumb-init_1.2.1_amd64 to start both dfuplus & Interlok |
--zulu-alpine | azul/zulu-openjdk-alpine:8|
--zulu | azul/zulu-openjdk:8|
--corretto | amazoncorretto:8 |
+-zulu-alpine | azul/zulu-openjdk-alpine:8| `apk add --no-cache --update ca-certificates openssl bash wget unzip` |
+-zulu | azul/zulu-openjdk:8| `apt -y -q update && apt -q -y install wget unzip` |
+-corretto | amazoncorretto:8 | `yum install -y wget unzip` |
 
 The zulu and corretto suffixes are new; they are certified rebuilds of openjdk and you can use them if you prefer their releases. We don't have an opinion, though there have been some issues around the `openjdk:8-jdk` image not always being a GA release of the openjdk source c.f. : https://github.com/docker-library/openjdk/issues/320
 
