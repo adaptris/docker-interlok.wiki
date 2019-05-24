@@ -18,7 +18,7 @@ The following versions (not exhaustive) are available :
 Interlok Version | Docker Tags | Notes |
 --------|------|-------|
 snapshot| snapshot, snapshot-alpine, snapshot-zulu, snapshot-zulu-alpine, snapshot-corretto| Based on the equivalent latest, and layers on the nightly release.|
-latest | equivalent to 3.8.4 | These are built intermittently (weekly-ish) from the last Interlok version, but picking up any changes from the base images|
+latest | equivalent to 3.8.4 | These are built intermittently (weekly-ish) from the last released Interlok version, but picks up any changes from the base images|
 3.8.4 | 3.8.4, 3.8.4.1-alpine, 3.8.4-hpcc, 3.8.4-corretto, 3.8.4-zulu-alpine, 3.8.4-zulu  | 3.8.4.1-alpine was released in response to https://github.com/docker-library/openjdk/issues/289 since the openjdk alpine base was missing nss at the time |
 3.8.3 | 3.8.3-alpine, 3.8.3-hpcc, 3.8.3 |
 3.8.2.2 | 3.8.2.2-alpine, 3.8.2.2-hpcc, 3.8.2.2 | 3.8.2.2 was a hotfix release due to some UI errors. If you only use the core runtime, this is equivalent to 3.8.2
