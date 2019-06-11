@@ -6,7 +6,7 @@ Suffix | Base image | Changes |
 -------|------------| ------|
 n/a| openjdk:8-jdk||
 -alpine| openjdk:8-alpine | `apk add --no-cache --update ca-certificates openssl bash wget unzip nss` |
--hpcc | centos7 | This layers on hpccsystems-clienttools-community and uses https://github.com/Yelp/dumb-init/releases/download/v1.2.1/dumb-init_1.2.1_amd64 to start both dfuplus & Interlok. Usage instructions [here](https://github.com/adaptris/docker-interlok/wiki/Home/adaptris-interlok:latest-hpcc)|
+-hpcc | centos7 | This layers on hpccsystems-clienttools-community and uses https://github.com/Yelp/dumb-init/releases/download/v1.2.1/dumb-init_1.2.1_amd64 to start both dfuplus & Interlok. Usage instructions [here](https://github.com/adaptris/docker-interlok/wiki/adaptris-interlok:latest-hpcc)|
 -zulu-alpine | azul/zulu-openjdk-alpine:8| `apk add --no-cache --update ca-certificates openssl bash wget unzip` |
 -zulu | azul/zulu-openjdk:8| `apt -y -q update && apt -q -y install wget unzip` |
 -corretto | amazoncorretto:8 | `yum install -y wget unzip` |
