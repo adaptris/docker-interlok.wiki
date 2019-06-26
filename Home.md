@@ -4,12 +4,12 @@ The suffix indicates the platform that it was built on; you probably need to cro
 
 Suffix | Base image | Changes |
 -------|------------| ------|
-n/a| openjdk:8-jdk||
+n/a| openjdk:8-jdk / openjdk:8-jdk-slim (from 3.9.0)|`apt-get -y -q update && apt-get -y -q upgrade && apt-get install -y curl bash unzip`|
 -alpine| openjdk:8-alpine | `apk add --no-cache --update ca-certificates openssl bash wget unzip nss` |
--hpcc | centos7 | This layers on hpccsystems-clienttools-community and uses https://github.com/Yelp/dumb-init/releases/download/v1.2.1/dumb-init_1.2.1_amd64 to start both dfuplus & Interlok. Usage instructions [here](https://github.com/adaptris/docker-interlok/wiki/adaptris-interlok:latest-hpcc)|
--zulu-alpine | azul/zulu-openjdk-alpine:8| `apk add --no-cache --update ca-certificates openssl bash wget unzip` |
--zulu | azul/zulu-openjdk:8| `apt -y -q update && apt -q -y install wget unzip` |
--corretto | amazoncorretto:8 | `yum install -y wget unzip` |
+-hpcc | centos:7 | This layers on hpccsystems-clienttools-community and uses https://github.com/Yelp/dumb-init/releases/download/v1.2.1/dumb-init_1.2.1_amd64 to start both dfuplus & Interlok. Usage instructions [here](https://github.com/adaptris/docker-interlok/wiki/adaptris-interlok:latest-hpcc)|
+-zulu-alpine | azul/zulu-openjdk-alpine:8| `apk add --no-cache --update ca-certificates openssl bash curl unzip` |
+-zulu | azul/zulu-openjdk:8| `apt -y -q update && apt -y -q upgrade apt -q -y install curl bash unzip` |
+-corretto | amazoncorretto:8 | `yum -y update && yum install -y curl unzip` |
 
 The zulu and corretto suffixes are new; they are certified rebuilds of openjdk and you can use them if you prefer their releases. We don't have an opinion, though there have been some issues around the `openjdk:8-jdk` image not always being a GA release of the openjdk source c.f. : https://github.com/docker-library/openjdk/issues/320
 
@@ -18,7 +18,8 @@ The following versions (not exhaustive) are available :
 Interlok Version | Docker Tags | Notes |
 --------|------|-------|
 snapshot| snapshot, snapshot-alpine, snapshot-zulu, snapshot-zulu-alpine, snapshot-corretto| Based on the equivalent latest, and layers on the nightly release.|
-latest | equivalent to 3.8.4 | These are built intermittently (weekly-ish) from the last released Interlok version, but picks up any changes from the base images|
+latest | equivalent to the latest-stable release | These are built intermittently (weekly-ish) from the last released Interlok version, but picks up any changes from the base images|
+3.9.0 | 3.9.0, 3.9.0-alpine, 3.9.0-hpcc, 3.9.0-corretto, 3.9.0-zulu-alpine, 3.9.0-zulu ||
 3.8.4 | 3.8.4, 3.8.4.1-alpine, 3.8.4-hpcc, 3.8.4-corretto, 3.8.4-zulu-alpine, 3.8.4-zulu  | 3.8.4.1-alpine was released in response to https://github.com/docker-library/openjdk/issues/289 since the openjdk alpine base was missing nss at the time |
 3.8.3 | 3.8.3-alpine, 3.8.3-hpcc, 3.8.3 |
 3.8.2.2 | 3.8.2.2-alpine, 3.8.2.2-hpcc, 3.8.2.2 | 3.8.2.2 was a hotfix release due to some UI errors. If you only use the core runtime, this is equivalent to 3.8.2
