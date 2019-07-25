@@ -3,6 +3,7 @@
 ```
 docker run --rm -it -p 8080:8080 -p 7100:7100 adaptris/interlok:latest-hpcc
 ```
+see https://github.com/adaptris-labs/interlok-hpcc-docker for a full self-contained example.
 
 ## Config
 
