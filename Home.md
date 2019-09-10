@@ -2,14 +2,14 @@
 
 The suffix indicates the platform that it was built on; you probably need to cross reference the date on which the tag was built against the version that was available at the time for the base image...
 
-Suffix | Base image | Changes |
+Suffix | Base image | Notes/Dockerfile |
 -------|------------| ------|
-n/a| openjdk:8-jdk / openjdk:8-jdk-slim (from 3.9.0)|`apt-get -y -q update && apt-get -y -q upgrade && apt-get install -y curl bash unzip`|
--alpine| openjdk:8-alpine | `apk add --no-cache --update ca-certificates openssl bash wget unzip nss` |
--hpcc | centos:7 | This layers on hpccsystems-clienttools-community and uses https://github.com/Yelp/dumb-init/releases/download/v1.2.1/dumb-init_1.2.1_amd64 to start both dfuplus & Interlok. Usage instructions [here](https://github.com/adaptris/docker-interlok/wiki/adaptris-interlok:latest-hpcc)|
--zulu-alpine | azul/zulu-openjdk-alpine:8| `apk add --no-cache --update ca-certificates openssl bash curl unzip` |
--zulu | azul/zulu-openjdk:8| `apt -y -q update && apt -y -q upgrade apt -q -y install curl bash unzip` |
--corretto | amazoncorretto:8 | `yum -y update && yum install -y curl unzip` |
+n/a| openjdk:8-jdk / openjdk:8-jdk-slim (from 3.9.0)| https://github.com/adaptris/docker-interlok/blob/master/Dockerfile |
+-alpine| openjdk:8-alpine | https://github.com/adaptris/docker-interlok/blob/alpine/Dockerfile |
+-hpcc | centos:7 | https://github.com/adaptris/docker-interlok/blob/centos-hpcc/Dockerfile. This layers on hpccsystems-clienttools-community and uses https://github.com/Yelp/dumb-init/releases/download/v1.2.1/dumb-init_1.2.1_amd64 to start both dfuplus & Interlok. Usage instructions [here](https://github.com/adaptris/docker-interlok/wiki/adaptris-interlok:latest-hpcc)|
+-zulu-alpine | azul/zulu-openjdk-alpine:8| https://github.com/adaptris/docker-interlok/blob/zulu-alpine/Dockerfile |
+-zulu | azul/zulu-openjdk:8| https://github.com/adaptris/docker-interlok/blob/zulu/Dockerfile |
+-corretto | amazoncorretto:8 | https://github.com/adaptris/docker-interlok/blob/corretto/Dockerfile |
 
 The zulu and corretto suffixes are new; they are certified rebuilds of openjdk and you can use them if you prefer their releases. We don't have an opinion, though there have been some issues around the `openjdk:8-jdk` image not always being a GA release of the openjdk source c.f. : https://github.com/docker-library/openjdk/issues/320
 
