@@ -5,8 +5,8 @@ The suffix indicates the platform that it was built on; you probably need to cro
 Suffix | Base image | Notes/Dockerfile |
 -------|------------| ------|
 n/a| openjdk:8-jdk / openjdk:8-jdk-slim (from 3.9.0)| https://github.com/adaptris/docker-interlok/blob/master/Dockerfile |
--alpine| openjdk:8-alpine | https://github.com/adaptris/docker-interlok/blob/alpine/Dockerfile |
--hpcc | centos:7 | https://github.com/adaptris/docker-interlok/blob/centos-hpcc/Dockerfile. This layers on hpccsystems-clienttools-community and uses https://github.com/Yelp/dumb-init/releases/download/v1.2.1/dumb-init_1.2.1_amd64 to start both dfuplus & Interlok. Usage instructions [here](https://github.com/adaptris/docker-interlok/wiki/adaptris-interlok:latest-hpcc)|
+-alpine| openjdk:8-alpine | _Removed as of 3.10_|
+-hpcc | centos:7 | https://github.com/adaptris/docker-interlok/blob/centos-hpcc/Dockerfile. This layers on hpccsystems-clienttools-community and uses https://github.com/Yelp/dumb-init/releases/download/v1.2.1/dumb-init_1.2.1_amd64 to start both dfuplus & Interlok. Usage instructions [here](https://github.com/adaptris/docker-interlok/wiki/adaptris-interlok:latest-hpcc) _Removed as of 3.10_|
 -zulu-alpine | azul/zulu-openjdk-alpine:8| https://github.com/adaptris/docker-interlok/blob/zulu-alpine/Dockerfile |
 -zulu | azul/zulu-openjdk:8| https://github.com/adaptris/docker-interlok/blob/zulu/Dockerfile |
 -corretto | amazoncorretto:8 | https://github.com/adaptris/docker-interlok/blob/corretto/Dockerfile |
