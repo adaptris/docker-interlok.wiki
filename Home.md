@@ -13,7 +13,14 @@ n/a| openjdk:8-jdk / openjdk:8-jdk-slim (from 3.9.0)| https://github.com/adaptri
 
 The zulu and corretto suffixes are new; they are certified rebuilds of openjdk and you can use them if you prefer their releases. We don't have an opinion, though there have been some issues around the `openjdk:8-jdk` image not always being a GA release of the openjdk source c.f. : https://github.com/docker-library/openjdk/issues/320
 
-The following versions (not exhaustive) are available : 
+To list all the versions then you can just use `jq` to filter the JSON output from docker...
+
+```
+wget -q https://registry.hub.docker.com/v1/repositories/adaptris/interlok/tags -O - | jq -r ".[].name"
+wget -q https://registry.hub.docker.com/v1/repositories/adaptris/interlok-base/tags -O - | jq -r ".[].name"
+```
+
+Or you can consult this list, which will be rarely changed since documentation is, _as always_ less loved than code __this list shouldn't be considered canonical__: 
 
 Interlok Version | Docker Tags | Notes |
 --------|------|-------|
